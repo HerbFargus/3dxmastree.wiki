@@ -22,3 +22,36 @@ Notes from [here](https://www.alsa-project.org/main/index.php/Asoundrc)
 ```
 aplay -L
 ```
+
+more notes from [here](https://www.raspberrypi.org/forums/viewtopic.php?t=76583#p567400)
+
+`nano ~/.asoundrc`
+
+```
+pcm.capture
+{
+    type hw
+    card 1
+}
+
+pcm.internal
+{
+    type hw
+    card 0
+}
+
+pcm.!default
+{
+    type asym
+    playback.pcm
+    {
+        type plug
+        slave.pcm "internal"
+    }
+    capture.pcm
+    {
+        type plug
+        slave.pcm "capture"
+    }
+}
+```
